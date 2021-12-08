@@ -30,6 +30,14 @@ Documentation for the smarthome systems API endpoints
 
 [Sync Client](#sync-client)
 
+[Reboot Client](#reboot-client)
+
+[Client Sync Request](#client-sync-request)
+
+[Sync Event](#sync-event)
+
+[Test Echo](#test-echo)
+
 -----
 
 ### Write System Config
@@ -501,7 +509,7 @@ Schema: [api_get_all_gadgets_response.json](https://github.com/johannesgrothe/Sm
         }
       ],
       "client": "<string>",
-      "name": "<string>",
+      "id": "<string>",
       "type": "<uint>"
     }
   ]
@@ -547,7 +555,7 @@ Schema: [api_gadget_sync_request.json](https://github.com/johannesgrothe/Smartho
       }
     ],
     "client": "<string>",
-    "name": "<string>",
+    "id": "<string>",
     "type": "<uint>"
   }
 }
@@ -646,7 +654,7 @@ Schema: [api_client_sync_request.json](https://github.com/johannesgrothe/Smartho
         }
       ],
       "client": "<string>",
-      "name": "<string>",
+      "id": "<string>",
       "type": "<uint>"
     }
   ]
@@ -656,6 +664,146 @@ Schema: [api_client_sync_request.json](https://github.com/johannesgrothe/Smartho
 #### Response
 
 No response is expected
+
+-----
+
+### Reboot Client
+
+Reboots a client
+
+Option                           | Value
+-------------------------------- | --------------------------------
+Broadcast Allowed                | No
+Sender                           | Bridge, Web Application, Toolkit
+Receiver                         | Bridge, Client
+HTTP Method                      | POST
+
+`
+reboot/client
+`
+
+#### Request
+
+Client ID is only needed when sent to bridge to identify client to reboot from
+
+Schema: [api_client_delete_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_delete_config.json)
+
+```json
+{
+  "client_id": "Optional<string>"
+}
+```
+
+#### Response
+
+Response acknowledging the successful initialization of the reboot
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
+
+```json
+{
+  "ack": "<boolean>",
+  "status": "<string>"
+}
+```
+
+-----
+
+### Client Sync Request
+
+Asks a client for sync information
+
+Option            | Value
+----------------- | -----------------
+Broadcast Allowed | Yes
+Sender            | Bridge
+Receiver          | Client
+HTTP Method       | No HTTP Allowed
+
+`
+sync
+`
+
+#### Request
+
+No request payload needed
+
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
+```json
+{}
+```
+
+#### Response
+
+No response is expected, the client sends a separate sync broadcast afterwards
+
+-----
+
+### Sync Event
+
+Syncs an Event created on the Client with the Bridge
+
+Option            | Value
+----------------- | -----------------
+Broadcast Allowed | Yes
+Sender            | Client
+Receiver          | Bridge
+HTTP Method       | No HTTP Allowed
+
+`
+sync/event
+`
+
+#### Request
+
+Event information for the Bridge
+
+Schema: [api_event_sync_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_event_sync_request.json)
+
+```json
+{
+  "event": {
+    "name": "<string>",
+    "timestamp": "<uint>"
+  }
+}
+```
+
+#### Response
+
+No response is expected
+
+-----
+
+### Test Echo
+
+Test endpoint. Responds with the same payload as the request
+
+Option            | Value
+----------------- | -----------------
+Broadcast Allowed | Yes
+Sender            | Anybody
+Receiver          | Bridge, Client
+HTTP Method       | No HTTP Allowed
+
+`
+echo
+`
+
+#### Request
+
+Any payload. Response will mirror the payload sent.
+
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
+```json
+{}
+```
+
+#### Response
+
+Response payload will be the same as the sent one
 
 -----
 
