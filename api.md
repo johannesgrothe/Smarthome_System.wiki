@@ -24,8 +24,6 @@ Documentation for the smarthome systems API endpoints
 
 [Read Gadgets Info](#read-gadgets-info)
 
-[Sync Gadget](#sync-gadget)
-
 [Update Gadget](#update-gadget)
 
 [Sync Client](#sync-client)
@@ -515,55 +513,6 @@ Schema: [api_get_all_gadgets_response.json](https://github.com/johannesgrothe/Sm
   ]
 }
 ```
-
------
-
-### Sync Gadget
-
- TODO NOT NEEDED ANYMORE
- Syncs a gadget with the bridge
-
-Option            | Value
------------------ | -----------------
-Broadcast Allowed | Yes
-Sender            | Client
-Receiver          | Bridge
-HTTP Method       | No HTTP Allowed
-
-`
-sync/gadget
-`
-
-#### Request
-
-Sync information for the bridge
-
-Schema: [api_gadget_sync_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_gadget_sync_request.json)
-
-```json
-{
-  "gadget": {
-    "characteristics": [
-      {
-        "max": "<int>",
-        "min": "<int>",
-        "percentage_value": "<uint>",
-        "step_value": "<uint>",
-        "steps": "<uint>",
-        "true_value": "<int>",
-        "type": "<uint>"
-      }
-    ],
-    "client": "<string>",
-    "id": "<string>",
-    "type": "<uint>"
-  }
-}
-```
-
-#### Response
-
-No response is expected
 
 -----
 
