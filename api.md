@@ -42,12 +42,12 @@ Documentation for the smarthome systems API endpoints
 
 Write a system config to the client
 
-Option            | Value
------------------ | -----------------
-Broadcast Allowed | No
-Sender            | Bridge, Toolkit
-Receiver          | Client
-HTTP Method       | No HTTP Allowed
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Bridge, Toolkit   |
+| Receiver          | Client            |
+| HTTP Method       | No HTTP Allowed   |
 
 `
 config/system/write
@@ -97,12 +97,12 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Write an event config to the client
 
-Option            | Value
------------------ | -----------------
-Broadcast Allowed | No
-Sender            | Bridge, Toolkit
-Receiver          | Client
-HTTP Method       | No HTTP Allowed
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Bridge, Toolkit   |
+| Receiver          | Client            |
+| HTTP Method       | No HTTP Allowed   |
 
 `
 config/event/write
@@ -148,12 +148,12 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Write a gadget config to the client
 
-Option            | Value
------------------ | -----------------
-Broadcast Allowed | No
-Sender            | Bridge, Toolkit
-Receiver          | Client
-HTTP Method       | No HTTP Allowed
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Bridge, Toolkit   |
+| Receiver          | Client            |
+| HTTP Method       | No HTTP Allowed   |
 
 `
 config/gadget/write
@@ -205,12 +205,12 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Write a complete config to a client connected to the bridge
 
-Option                   | Value
------------------------- | ------------------------
-Broadcast Allowed        | No
-Sender                   | Web Application, Toolkit
-Receiver                 | Bridge
-HTTP Method              | POST
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | No                       |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge                   |
+| HTTP Method              | POST                     |
 
 `
 config/write
@@ -290,12 +290,12 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Deletes all configuration files from a client
 
-Option                   | Value
------------------------- | ------------------------
-Broadcast Allowed        | No
-Sender                   | Web Application, Toolkit
-Receiver                 | Bridge, Client
-HTTP Method              | POST
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | No                       |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge, Client           |
+| HTTP Method              | POST                     |
 
 `
 config/delete
@@ -332,12 +332,12 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Heartbeat sent periodically by the client
 
-Option            | Value
------------------ | -----------------
-Broadcast Allowed | Yes
-Sender            | Client
-Receiver          | Anybody
-HTTP Method       | No HTTP Allowed
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Client            |
+| Receiver          | Anybody           |
+| HTTP Method       | No HTTP Allowed   |
 
 `
 heartbeat
@@ -365,12 +365,12 @@ No response is expected
 
 Reads information about the bridge from the bridge
 
-Option                   | Value
------------------------- | ------------------------
-Broadcast Allowed        | Yes
-Sender                   | Web Application, Toolkit
-Receiver                 | Bridge
-HTTP Method              | GET
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | Yes                      |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge                   |
+| HTTP Method              | GET                      |
 
 `
 info/bridge
@@ -414,12 +414,12 @@ Schema: [api_get_info_response.json](https://github.com/johannesgrothe/Smarthome
 
 Reads information about the registered clients from the bridge
 
-Option                   | Value
------------------------- | ------------------------
-Broadcast Allowed        | Yes
-Sender                   | Web Application, Toolkit
-Receiver                 | Bridge
-HTTP Method              | GET
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | Yes                      |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge                   |
+| HTTP Method              | GET                      |
 
 `
 info/clients
@@ -464,12 +464,12 @@ Schema: [api_get_all_clients_response.json](https://github.com/johannesgrothe/Sm
 
 Reads information about the registered gadgets from the bridge
 
-Option                   | Value
------------------------- | ------------------------
-Broadcast Allowed        | Yes
-Sender                   | Web Application, Toolkit
-Receiver                 | Bridge
-HTTP Method              | GET
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | Yes                      |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge                   |
+| HTTP Method              | GET                      |
 
 `
 info/gadgets
@@ -520,12 +520,12 @@ Schema: [api_get_all_gadgets_response.json](https://github.com/johannesgrothe/Sm
 
 Updates the mutable characteristics of a gadget
 
-Option                  | Value
------------------------ | -----------------------
-Broadcast Allowed       | Yes
-Sender                  | Client, Web Application
-Receiver                | Bridge
-HTTP Method             | POST
+| Option                  | Value                   |
+|-------------------------|-------------------------|
+| Broadcast Allowed       | Yes                     |
+| Sender                  | Client, Web Application |
+| Receiver                | Bridge                  |
+| HTTP Method             | POST                    |
 
 `
 update/gadget
@@ -560,12 +560,12 @@ No response is expected
 
 Syncs a client with the bridge
 
-Option            | Value
------------------ | -----------------
-Broadcast Allowed | Yes
-Sender            | Client
-Receiver          | Bridge
-HTTP Method       | No HTTP Allowed
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Client            |
+| Receiver          | Bridge            |
+| HTTP Method       | No HTTP Allowed   |
 
 `
 sync/client
@@ -620,12 +620,12 @@ No response is expected
 
 Reboots a client
 
-Option                           | Value
--------------------------------- | --------------------------------
-Broadcast Allowed                | No
-Sender                           | Bridge, Web Application, Toolkit
-Receiver                         | Bridge, Client
-HTTP Method                      | POST
+| Option                           | Value                            |
+|----------------------------------|----------------------------------|
+| Broadcast Allowed                | No                               |
+| Sender                           | Bridge, Web Application, Toolkit |
+| Receiver                         | Bridge, Client                   |
+| HTTP Method                      | POST                             |
 
 `
 reboot/client
@@ -662,12 +662,12 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Asks a client for sync information
 
-Option            | Value
------------------ | -----------------
-Broadcast Allowed | Yes
-Sender            | Bridge
-Receiver          | Client
-HTTP Method       | No HTTP Allowed
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Bridge            |
+| Receiver          | Client            |
+| HTTP Method       | No HTTP Allowed   |
 
 `
 sync
@@ -693,12 +693,12 @@ No response is expected, the client sends a separate sync broadcast afterwards
 
 Syncs an Event created on the Client with the Bridge
 
-Option            | Value
------------------ | -----------------
-Broadcast Allowed | Yes
-Sender            | Client
-Receiver          | Bridge
-HTTP Method       | No HTTP Allowed
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Client            |
+| Receiver          | Bridge            |
+| HTTP Method       | No HTTP Allowed   |
 
 `
 sync/event
@@ -729,12 +729,12 @@ No response is expected
 
 Test endpoint. Responds with the same payload as the request
 
-Option            | Value
------------------ | -----------------
-Broadcast Allowed | Yes
-Sender            | Anybody
-Receiver          | Bridge, Client
-HTTP Method       | No HTTP Allowed
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Anybody           |
+| Receiver          | Bridge, Client    |
+| HTTP Method       | No HTTP Allowed   |
 
 `
 echo
