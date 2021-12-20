@@ -4,6 +4,15 @@ Documentation for the gadgets and characteristics available to the system
 
 -----
 
+### Exported Code Libraries
+
+| Language                                                                                                      | Link                                                                                                          |
+|---------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| C++                                                                                                           | [gadget_definitions.h](https://github.com/johannesgrothe/Smarthome_System/blob/master/gadget_definitions.h)   |
+| Python                                                                                                        | [gadget_definitions.py](https://github.com/johannesgrothe/Smarthome_System/blob/master/gadget_definitions.py) |
+
+-----
+
 ## Characteristics
 
 Characteristics Gadgets can contain

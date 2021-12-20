@@ -6,6 +6,15 @@ Latest Api Version: 1.0.0
 
 -----
 
+### Exported Code Libraries
+
+| Language                                                                                                | Link                                                                                                    |
+|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| C++                                                                                                     | [api_definitions.h](https://github.com/johannesgrothe/Smarthome_System/blob/master/api_definitions.h)   |
+| Python                                                                                                  | [api_definitions.py](https://github.com/johannesgrothe/Smarthome_System/blob/master/api_definitions.py) |
+
+-----
+
 ## Table of Contents
 
 [Write System Config](#write-system-config)
