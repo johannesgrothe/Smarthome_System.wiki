@@ -140,10 +140,20 @@ Special Identifier for faulty or abstract gadgets, depending on the context. It 
 |-------------------|-------------------|
 | Int Identifier    | 0                 |
 | String Identifier | any_gadget        |
+| IR Required       | False             |
+| Radio Required    | False             |
 
 #### Characteristics
 
 This gadget does not have any characteristics attached
+
+#### Ports
+
+This gadget does not require any hardware port access
+
+#### Config
+
+This gadget does not require any additional configuration json
 
 -----
 
@@ -155,6 +165,8 @@ AdaFruit NeoPixel controlled RGB Strips/Lamps
 |-------------------------|-------------------------|
 | Int Identifier          | 1                       |
 | String Identifier       | lamp_neopixel_rgb_basic |
+| IR Required             | False                   |
+| Radio Required          | False                   |
 
 #### Characteristics
 
@@ -162,6 +174,21 @@ AdaFruit NeoPixel controlled RGB Strips/Lamps
 - Brightness
 - Hue
 - Saturation
+
+#### Ports
+
+- 0: Port to connect the RGB Strip to
+
+#### Config
+
+```json
+{
+  "length": {
+    "optional": false,
+    "type": "uint"
+  }
+}
+```
 
 -----
 
@@ -173,10 +200,20 @@ Basic Lamp that just can be turned on or off
 |-------------------|-------------------|
 | Int Identifier    | 2                 |
 | String Identifier | lamp_basic        |
+| IR Required       | False             |
+| Radio Required    | False             |
 
 #### Characteristics
 
 - Status
+
+#### Ports
+
+- 0: Port to connect the Lamp control relais/transistor to
+
+#### Config
+
+This gadget does not require any additional configuration json
 
 -----
 
@@ -188,11 +225,21 @@ IR-controlled Westinghouse ceiling fan
 |---------------------|---------------------|
 | Int Identifier      | 3                   |
 | String Identifier   | fan_westinghouse_ir |
+| IR Required         | True                |
+| Radio Required      | False               |
 
 #### Characteristics
 
 - Status
 - Fan Speed
+
+#### Ports
+
+This gadget does not require any hardware port access
+
+#### Config
+
+This gadget does not require any additional configuration json
 
 -----
 
@@ -204,10 +251,20 @@ IR-controlled Lamp connected to a Westinghouse ceiling fan
 |----------------------|----------------------|
 | Int Identifier       | 4                    |
 | String Identifier    | lamp_westinghouse_ir |
+| IR Required          | True                 |
+| Radio Required       | False                |
 
 #### Characteristics
 
 - Status
+
+#### Ports
+
+This gadget does not require any hardware port access
+
+#### Config
+
+This gadget does not require any additional configuration json
 
 -----
 
@@ -219,10 +276,20 @@ Basic Smart Doorbell only raising an event if pressed
 |-------------------|-------------------|
 | Int Identifier    | 5                 |
 | String Identifier | doorbell_basic    |
+| IR Required       | False             |
+| Radio Required    | False             |
 
 #### Characteristics
 
 This gadget does not have any characteristics attached
+
+#### Ports
+
+- 0: Port to connect the doorbell switch to
+
+#### Config
+
+This gadget does not require any additional configuration json
 
 -----
 
@@ -234,10 +301,20 @@ Basic Wallswitch that throws an event if pressed
 |-------------------|-------------------|
 | Int Identifier    | 6                 |
 | String Identifier | wallswitch_basic  |
+| IR Required       | False             |
+| Radio Required    | False             |
 
 #### Characteristics
 
 This gadget does not have any characteristics attached
+
+#### Ports
+
+- 0: Port to connect the switch to
+
+#### Config
+
+This gadget does not require any additional configuration json
 
 -----
 
@@ -249,10 +326,20 @@ HR501 motion sensor that throws an event if triggered
 |---------------------|---------------------|
 | Int Identifier      | 7                   |
 | String Identifier   | sensor_motion_hr501 |
+| IR Required         | False               |
+| Radio Required      | False               |
 
 #### Characteristics
 
 This gadget does not have any characteristics attached
+
+#### Ports
+
+- 0: Port to connect the HR501 motion sensor to
+
+#### Config
+
+This gadget does not require any additional configuration json
 
 -----
 
@@ -264,11 +351,21 @@ DHT temperature/humidity sensor that publishes the to values as characteristic
 |------------------------|------------------------|
 | Int Identifier         | 8                      |
 | String Identifier      | sensor_temperature_dht |
+| IR Required            | False                  |
+| Radio Required         | False                  |
 
 #### Characteristics
 
 - Temperature
 - Humidity
+
+#### Ports
+
+- 0: Port to connect the DHT sensor to
+
+#### Config
+
+This gadget does not require any additional configuration json
 
 -----
 

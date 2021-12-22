@@ -2,7 +2,7 @@
 
 Documentation for the smarthome systems API endpoints
 
-Latest Api Version: 1.0.0
+Latest Api Version: 1.0.1
 
 -----
 
@@ -188,7 +188,7 @@ Schema: [api_client_write_gadget_config.json](https://github.com/johannesgrothe/
         },
         "name": "<string>",
         "ports": {
-          "<^port[0-9]+$>": "<uint>"
+          "<^port[0-4]$>": "<uint>"
         },
         "type": "<uint>"
       }
@@ -257,7 +257,7 @@ Schema: [api_client_write_config.json](https://github.com/johannesgrothe/Smartho
           },
           "name": "<string>",
           "ports": {
-            "<^port[0-9]+$>": "<uint>"
+            "<^port[0-4]$>": "<uint>"
           },
           "type": "<uint>"
         }
