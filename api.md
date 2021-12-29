@@ -2,7 +2,7 @@
 
 Documentation for the smarthome systems API endpoints
 
-Latest Api Version: 1.0.1
+Latest Api Version: 1.0.2
 
 -----
 
@@ -46,6 +46,14 @@ Latest Api Version: 1.0.1
 [Sync Event](#sync-event)
 
 [Test Echo](#test-echo)
+
+[Retrieve all stored configs](#retrieve-all-stored-configs)
+
+[Retrieve stored config](#retrieve-stored-config)
+
+[Save config](#save-config)
+
+[Delete Config](#delete-config)
 
 -----
 
@@ -764,6 +772,259 @@ Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_Sys
 #### Response
 
 Response payload will be the same as the sent one
+
+-----
+
+### Retrieve all stored configs
+
+Retrieve all stored Configs, currently stored on the Bridge
+
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | No                       |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge                   |
+| HTTP Method              | GET                      |
+
+`
+config/storage/get_all
+`
+
+#### Request
+
+No data required for request
+
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
+```json
+{}
+```
+
+#### Response
+
+Response that contains the names and descriptions of all configs
+
+Schema: [api_config_get_all_response.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_config_get_all_response.json)
+
+```json
+{
+  "configs": {
+    "<^[a-zA-Z_0-9]+$>": "<string>"
+  }
+}
+```
+
+-----
+
+### Retrieve stored config
+
+Retrieve the requested config, from the Bridge
+
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | No                       |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge                   |
+| HTTP Method              | GET                      |
+
+`
+config/storage/get
+`
+
+#### Request
+
+Name of the config to be retrieved
+
+Schema: [api_config_delete_get.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_config_delete_get.json)
+
+```json
+{
+  "name": "<string>"
+}
+```
+
+#### Response
+
+Response that contains the requested config
+
+Schema: [api_config_get_response.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_config_get_response.json)
+
+```json
+{
+  "config": {
+    "description": "<string>",
+    "events": {
+      "events": [
+        {
+          "codes": [
+            "<uint>"
+          ],
+          "event_id": "<string>"
+        }
+      ]
+    },
+    "gadgets": {
+      "gadgets": [
+        {
+          "events": {
+            "<[a-z0-9_]+>": [
+              "<uint>"
+            ]
+          },
+          "name": "<string>",
+          "ports": {
+            "<^port[0-4]$>": "<uint>"
+          },
+          "type": "<uint>"
+        }
+      ]
+    },
+    "name": "<string>",
+    "system": {
+      "id": "<string>",
+      "irrecv_pin": "Optional<uint>",
+      "irsend_pin": "Optional<uint>",
+      "mqtt_ip": "<string>",
+      "mqtt_port": "<uint>",
+      "mqtt_pw": "Optional<string>",
+      "mqtt_user": "Optional<string>",
+      "network_mode": "<uint>",
+      "radio_recv_pin": "Optional<uint>",
+      "radio_send_pin": "Optional<uint>",
+      "wifi_pw": "<string>",
+      "wifi_ssid": "<string>"
+    }
+  }
+}
+```
+
+-----
+
+### Save config
+
+Save a config, received via request, on the Bridge
+
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | No                       |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge                   |
+| HTTP Method              | POST                     |
+
+`
+config/storage/save
+`
+
+#### Request
+
+Config received by the Bridge
+
+Schema: [api_config_save.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_config_save.json)
+
+```json
+{
+  "config": {
+    "description": "<string>",
+    "events": {
+      "events": [
+        {
+          "codes": [
+            "<uint>"
+          ],
+          "event_id": "<string>"
+        }
+      ]
+    },
+    "gadgets": {
+      "gadgets": [
+        {
+          "events": {
+            "<[a-z0-9_]+>": [
+              "<uint>"
+            ]
+          },
+          "name": "<string>",
+          "ports": {
+            "<^port[0-4]$>": "<uint>"
+          },
+          "type": "<uint>"
+        }
+      ]
+    },
+    "name": "<string>",
+    "system": {
+      "id": "<string>",
+      "irrecv_pin": "Optional<uint>",
+      "irsend_pin": "Optional<uint>",
+      "mqtt_ip": "<string>",
+      "mqtt_port": "<uint>",
+      "mqtt_pw": "Optional<string>",
+      "mqtt_user": "Optional<string>",
+      "network_mode": "<uint>",
+      "radio_recv_pin": "Optional<uint>",
+      "radio_send_pin": "Optional<uint>",
+      "wifi_pw": "<string>",
+      "wifi_ssid": "<string>"
+    }
+  },
+  "overwrite": "<boolean>"
+}
+```
+
+#### Response
+
+Response acknowledging the successful saving of the config
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
+
+```json
+{
+  "ack": "<boolean>",
+  "status": "<string>"
+}
+```
+
+-----
+
+### Delete Config
+
+Deletes a config from the Bridge
+
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | No                       |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge                   |
+| HTTP Method              | POST                     |
+
+`
+config/storage/delete
+`
+
+#### Request
+
+Name, of config to be deleted, received by the Bridge
+
+Schema: [api_config_delete_get.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_config_delete_get.json)
+
+```json
+{
+  "name": "<string>"
+}
+```
+
+#### Response
+
+Response acknowledging the successful deletion of the config
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
+
+```json
+{
+  "ack": "<boolean>",
+  "status": "<string>"
+}
+```
 
 -----
 
