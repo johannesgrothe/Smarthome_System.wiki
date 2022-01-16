@@ -55,6 +55,10 @@ Latest Api Version: 1.0.2
 
 [Delete Config](#delete-config)
 
+[Bridge update check](#bridge-update-check)
+
+[Bridge update execute](#bridge-update-execute)
+
 -----
 
 ### Write System Config
@@ -1016,6 +1020,92 @@ Schema: [api_config_delete_get.json](https://github.com/johannesgrothe/Smarthome
 #### Response
 
 Response acknowledging the successful deletion of the config
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
+
+```json
+{
+  "ack": "<boolean>",
+  "status": "<string>"
+}
+```
+
+-----
+
+### Bridge update check
+
+Checks whether the bridge has an update available. Responds with bool value for available update and branch information
+
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | Yes                      |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge                   |
+| HTTP Method              | GET                      |
+
+`
+bridge/update/check
+`
+
+#### Request
+
+Any payload. Response contains information about bridge.
+
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
+```json
+{}
+```
+
+#### Response
+
+Response payload contains bool value for update_available and branch information (old and new, if not newest).
+
+Schema: [api_bridge_update_check_response.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_bridge_update_check_response.json)
+
+```json
+{
+  "current_branch_name": "<string>",
+  "current_branch_release_date": "<string>",
+  "current_commit_hash": "<string>",
+  "new_branch_name": "<string>",
+  "new_branch_release_date": "<string>",
+  "new_commit_hash": "<string>",
+  "num_commits_between_branches": "<uint>",
+  "update_available": "<boolean>"
+}
+```
+
+-----
+
+### Bridge update execute
+
+Execute update on bridge. No Response required, system reboots
+
+| Option                   | Value                    |
+|--------------------------|--------------------------|
+| Broadcast Allowed        | Yes                      |
+| Sender                   | Web Application, Toolkit |
+| Receiver                 | Bridge                   |
+| HTTP Method              | POST                     |
+
+`
+bridge/update/execute
+`
+
+#### Request
+
+Any payload.
+
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
+```json
+{}
+```
+
+#### Response
+
+Response acknowledging the successful update of the bridge.
 
 Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
 
