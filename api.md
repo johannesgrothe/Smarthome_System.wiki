@@ -2,7 +2,7 @@
 
 Documentation for the smarthome systems API endpoints
 
-Latest Api Version: 1.0.2
+Latest Api Version: 1.0.3
 
 -----
 
@@ -468,6 +468,7 @@ Schema: [api_get_all_clients_response.json](https://github.com/johannesgrothe/Sm
 {
   "clients": [
     {
+      "api_version": "<string>",
       "boot_mode": "<int>",
       "port_mapping": {
         "<[0-9]+>": "<uint>"
@@ -603,6 +604,7 @@ Schema: [api_client_sync_request.json](https://github.com/johannesgrothe/Smartho
 ```json
 {
   "client": {
+    "api_version": "<string>",
     "boot_mode": "<int>",
     "port_mapping": {
       "<[0-9]+>": "<uint>"
