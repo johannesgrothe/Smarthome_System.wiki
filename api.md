@@ -2,7 +2,7 @@
 
 Documentation for the smarthome systems API endpoints
 
-Latest Api Version: 1.0.7
+Latest Api Version: 1.0.8
 
 -----
 
@@ -71,6 +71,7 @@ config/write
 | Broadcast Allowed | No                |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Write             |
 | HTTP Method       | POST              |
 
 #### Access Levels
@@ -162,6 +163,7 @@ config/delete
 | Broadcast Allowed | No                |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Write             |
 | HTTP Method       | POST              |
 
 #### Access Levels
@@ -210,7 +212,8 @@ heartbeat
 | Broadcast Allowed | Yes               |
 | Sender            | Client            |
 | Receiver          | Bridge            |
-| HTTP Method       | No HTTP Allowed   |
+| Access Type       | Write             |
+| HTTP Method       | POST              |
 
 #### Access Levels
 
@@ -250,6 +253,7 @@ info/bridge
 | Broadcast Allowed | Yes               |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Read              |
 | HTTP Method       | GET               |
 
 #### Access Levels
@@ -307,6 +311,7 @@ info/clients
 | Broadcast Allowed | Yes               |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Read              |
 | HTTP Method       | GET               |
 
 #### Access Levels
@@ -366,6 +371,7 @@ info/gadgets
 | Broadcast Allowed | Yes               |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Read              |
 | HTTP Method       | GET               |
 
 #### Access Levels
@@ -430,6 +436,7 @@ update/gadget
 | Broadcast Allowed       | Yes                     |
 | Sender                  | Client, Web Application |
 | Receiver                | Bridge                  |
+| Access Type             | Write                   |
 | HTTP Method             | POST                    |
 
 #### Access Levels
@@ -478,7 +485,8 @@ sync/client
 | Broadcast Allowed | Yes               |
 | Sender            | Client            |
 | Receiver          | Bridge            |
-| HTTP Method       | No HTTP Allowed   |
+| Access Type       | Write             |
+| HTTP Method       | POST              |
 
 #### Access Levels
 
@@ -546,6 +554,7 @@ reboot/client
 | Broadcast Allowed | No                |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Write             |
 | HTTP Method       | POST              |
 
 #### Access Levels
@@ -595,7 +604,8 @@ sync/event
 | Broadcast Allowed | Yes               |
 | Sender            | Client            |
 | Receiver          | Bridge            |
-| HTTP Method       | No HTTP Allowed   |
+| Access Type       | Write             |
+| HTTP Method       | POST              |
 
 #### Access Levels
 
@@ -638,7 +648,8 @@ echo
 | Broadcast Allowed | Yes               |
 | Sender            | Anybody           |
 | Receiver          | Bridge            |
-| HTTP Method       | No HTTP Allowed   |
+| Access Type       | Write             |
+| HTTP Method       | POST              |
 
 #### Access Levels
 
@@ -675,6 +686,7 @@ config/storage/get_all
 | Broadcast Allowed | No                |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Read              |
 | HTTP Method       | GET               |
 
 #### Access Levels
@@ -723,6 +735,7 @@ config/storage/get
 | Broadcast Allowed | No                |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Read              |
 | HTTP Method       | GET               |
 
 #### Access Levels
@@ -814,6 +827,7 @@ config/storage/save
 | Broadcast Allowed | No                |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Write             |
 | HTTP Method       | POST              |
 
 #### Access Levels
@@ -906,6 +920,7 @@ config/storage/delete
 | Broadcast Allowed | No                |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Write             |
 | HTTP Method       | POST              |
 
 #### Access Levels
@@ -954,6 +969,7 @@ bridge/update/check
 | Broadcast Allowed | Yes               |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Read              |
 | HTTP Method       | GET               |
 
 #### Access Levels
@@ -1006,6 +1022,7 @@ bridge/update/execute
 | Broadcast Allowed | Yes               |
 | Sender            | Web Application   |
 | Receiver          | Bridge            |
+| Access Type       | Write             |
 | HTTP Method       | POST              |
 
 #### Access Levels
