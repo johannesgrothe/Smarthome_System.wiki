@@ -2,7 +2,7 @@
 
 Documentation for the smarthome systems API endpoints
 
-Latest Api Version: 1.0.6
+Latest Api Version: 1.0.7
 
 -----
 
@@ -16,11 +16,55 @@ Latest Api Version: 1.0.6
 
 -----
 
-## Bridge
+## Access Levels
+
+### Admin
+
+GIGA CHAD DESTROYER OF SLEEP
+
+| Option         | Value          |
+|----------------|----------------|
+| Int Identifier | 7              |
+| Variable Name  | admin          |
+
+### MQTT
+
+MQTT access level
+
+| Option         | Value          |
+|----------------|----------------|
+| Int Identifier | 6              |
+| Variable Name  | mqtt           |
+
+### User
+
+Regular user access level
+
+| Option         | Value          |
+|----------------|----------------|
+| Int Identifier | 5              |
+| Variable Name  | user           |
+
+### Guest
+
+Guest access level, aka. not real friends
+
+| Option         | Value          |
+|----------------|----------------|
+| Int Identifier | 4              |
+| Variable Name  | guest          |
+
+-----
+
+## Bridge URIs
 
 ### Write Complete Config to Client
 
 Write a complete config to a client connected to the bridge
+
+`
+config/write
+`
 
 | Option            | Value             |
 |-------------------|-------------------|
@@ -29,9 +73,11 @@ Write a complete config to a client connected to the bridge
 | Receiver          | Bridge            |
 | HTTP Method       | POST              |
 
-`
-config/write
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
 
 #### Request
 
@@ -107,6 +153,10 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Deletes all configuration files from a client
 
+`
+config/delete
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | No                |
@@ -114,9 +164,11 @@ Deletes all configuration files from a client
 | Receiver          | Bridge            |
 | HTTP Method       | POST              |
 
-`
-config/delete
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
 
 #### Request
 
@@ -149,6 +201,10 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Heartbeat sent periodically by the client
 
+`
+heartbeat
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
@@ -156,9 +212,12 @@ Heartbeat sent periodically by the client
 | Receiver          | Bridge            |
 | HTTP Method       | No HTTP Allowed   |
 
-`
-heartbeat
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [MQTT](#mqtt)
 
 #### Request
 
@@ -182,6 +241,10 @@ No response is expected
 
 Reads information about the bridge from the bridge
 
+`
+info/bridge
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
@@ -189,9 +252,13 @@ Reads information about the bridge from the bridge
 | Receiver          | Bridge            |
 | HTTP Method       | GET               |
 
-`
-info/bridge
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [User](#user)
+- [Guest](#guest)
 
 #### Request
 
@@ -231,6 +298,10 @@ Schema: [api_get_info_response.json](https://github.com/johannesgrothe/Smarthome
 
 Reads information about the registered clients from the bridge
 
+`
+info/clients
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
@@ -238,9 +309,13 @@ Reads information about the registered clients from the bridge
 | Receiver          | Bridge            |
 | HTTP Method       | GET               |
 
-`
-info/clients
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [User](#user)
+- [Guest](#guest)
 
 #### Request
 
@@ -282,6 +357,10 @@ Schema: [api_get_all_clients_response.json](https://github.com/johannesgrothe/Sm
 
 Reads information about the registered gadgets from the bridge
 
+`
+info/gadgets
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
@@ -289,9 +368,13 @@ Reads information about the registered gadgets from the bridge
 | Receiver          | Bridge            |
 | HTTP Method       | GET               |
 
-`
-info/gadgets
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [User](#user)
+- [Guest](#guest)
 
 #### Request
 
@@ -338,6 +421,10 @@ Schema: [api_get_all_gadgets_response.json](https://github.com/johannesgrothe/Sm
 
 Updates the mutable characteristics of a gadget
 
+`
+update/gadget
+`
+
 | Option                  | Value                   |
 |-------------------------|-------------------------|
 | Broadcast Allowed       | Yes                     |
@@ -345,9 +432,13 @@ Updates the mutable characteristics of a gadget
 | Receiver                | Bridge                  |
 | HTTP Method             | POST                    |
 
-`
-update/gadget
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [User](#user)
+- [MQTT](#mqtt)
 
 #### Request
 
@@ -378,6 +469,10 @@ No response is expected
 
 Syncs a client with the bridge
 
+`
+sync/client
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
@@ -385,9 +480,12 @@ Syncs a client with the bridge
 | Receiver          | Bridge            |
 | HTTP Method       | No HTTP Allowed   |
 
-`
-sync/client
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [MQTT](#mqtt)
 
 #### Request
 
@@ -439,6 +537,10 @@ No response is expected
 
 Reboots a client
 
+`
+reboot/client
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | No                |
@@ -446,9 +548,12 @@ Reboots a client
 | Receiver          | Bridge            |
 | HTTP Method       | POST              |
 
-`
-reboot/client
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [User](#user)
 
 #### Request
 
@@ -481,6 +586,10 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Syncs an Event created on the Client with the Bridge
 
+`
+sync/event
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
@@ -488,9 +597,12 @@ Syncs an Event created on the Client with the Bridge
 | Receiver          | Bridge            |
 | HTTP Method       | No HTTP Allowed   |
 
-`
-sync/event
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [MQTT](#mqtt)
 
 #### Request
 
@@ -517,6 +629,10 @@ No response is expected
 
 Test endpoint. Responds with the same payload as the request
 
+`
+echo
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
@@ -524,9 +640,11 @@ Test endpoint. Responds with the same payload as the request
 | Receiver          | Bridge            |
 | HTTP Method       | No HTTP Allowed   |
 
-`
-echo
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
 
 #### Request
 
@@ -548,6 +666,10 @@ Response payload will be the same as the sent one
 
 Retrieve all stored Configs, currently stored on the Bridge
 
+`
+config/storage/get_all
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | No                |
@@ -555,9 +677,12 @@ Retrieve all stored Configs, currently stored on the Bridge
 | Receiver          | Bridge            |
 | HTTP Method       | GET               |
 
-`
-config/storage/get_all
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [User](#user)
 
 #### Request
 
@@ -589,6 +714,10 @@ Schema: [api_config_get_all_response.json](https://github.com/johannesgrothe/Sma
 
 Retrieve the requested config, from the Bridge
 
+`
+config/storage/get
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | No                |
@@ -596,9 +725,12 @@ Retrieve the requested config, from the Bridge
 | Receiver          | Bridge            |
 | HTTP Method       | GET               |
 
-`
-config/storage/get
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [User](#user)
 
 #### Request
 
@@ -673,6 +805,10 @@ Schema: [api_config_get_response.json](https://github.com/johannesgrothe/Smartho
 
 Save a config, received via request, on the Bridge
 
+`
+config/storage/save
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | No                |
@@ -680,9 +816,11 @@ Save a config, received via request, on the Bridge
 | Receiver          | Bridge            |
 | HTTP Method       | POST              |
 
-`
-config/storage/save
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
 
 #### Request
 
@@ -759,6 +897,10 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Deletes a config from the Bridge
 
+`
+config/storage/delete
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | No                |
@@ -766,9 +908,11 @@ Deletes a config from the Bridge
 | Receiver          | Bridge            |
 | HTTP Method       | POST              |
 
-`
-config/storage/delete
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
 
 #### Request
 
@@ -801,6 +945,10 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Checks whether the bridge has an update available. Responds with bool value for available update and branch information
 
+`
+bridge/update/check
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
@@ -808,9 +956,11 @@ Checks whether the bridge has an update available. Responds with bool value for 
 | Receiver          | Bridge            |
 | HTTP Method       | GET               |
 
-`
-bridge/update/check
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
 
 #### Request
 
@@ -847,6 +997,10 @@ Schema: [api_bridge_update_check_response.json](https://github.com/johannesgroth
 
 Execute update on bridge. No Response required, system reboots
 
+`
+bridge/update/execute
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
@@ -854,9 +1008,11 @@ Execute update on bridge. No Response required, system reboots
 | Receiver          | Bridge            |
 | HTTP Method       | POST              |
 
-`
-bridge/update/execute
-`
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
 
 #### Request
 
@@ -883,21 +1039,21 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 -----
 
-## Client
+## Client URIs
 
 ### Write System Config
 
 Write a system config to the client
+
+`
+config/system/write
+`
 
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | No                |
 | Sender            | Bridge            |
 | Receiver          | Client            |
-
-`
-config/system/write
-`
 
 #### Request
 
@@ -943,15 +1099,15 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Write an event config to the client
 
+`
+config/event/write
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | No                |
 | Sender            | Bridge            |
 | Receiver          | Client            |
-
-`
-config/event/write
-`
 
 #### Request
 
@@ -993,15 +1149,15 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Write a gadget config to the client
 
+`
+config/gadget/write
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | No                |
 | Sender            | Bridge            |
 | Receiver          | Client            |
-
-`
-config/gadget/write
-`
 
 #### Request
 
@@ -1049,15 +1205,15 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Deletes all configuration files from a client
 
+`
+config/delete
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | No                |
 | Sender            | Web Application   |
 | Receiver          | Client            |
-
-`
-config/delete
-`
 
 #### Request
 
@@ -1090,15 +1246,15 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Updates the mutable characteristics of a gadget
 
+`
+update/gadget
+`
+
 | Option                  | Value                   |
 |-------------------------|-------------------------|
 | Broadcast Allowed       | Yes                     |
 | Sender                  | Client, Web Application |
 | Receiver                | Client                  |
-
-`
-update/gadget
-`
 
 #### Request
 
@@ -1129,15 +1285,15 @@ No response is expected
 
 Reboots a client
 
+`
+reboot/client
+`
+
 | Option                  | Value                   |
 |-------------------------|-------------------------|
 | Broadcast Allowed       | No                      |
 | Sender                  | Bridge, Web Application |
 | Receiver                | Client                  |
-
-`
-reboot/client
-`
 
 #### Request
 
@@ -1170,15 +1326,15 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Asks a client for sync information
 
+`
+sync
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
 | Sender            | Bridge            |
 | Receiver          | Client            |
-
-`
-sync
-`
 
 #### Request
 
@@ -1200,15 +1356,15 @@ No response is expected, the client sends a separate sync broadcast afterwards
 
 Syncs an event received by the bridge with other clients
 
+`
+sync/event
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
 | Sender            | Bridge            |
 | Receiver          | Client            |
-
-`
-sync/event
-`
 
 #### Request
 
@@ -1235,15 +1391,15 @@ No response is expected
 
 Test endpoint. Responds with the same payload as the request
 
+`
+echo
+`
+
 | Option            | Value             |
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
 | Sender            | Anybody           |
 | Receiver          | Client            |
-
-`
-echo
-`
 
 #### Request
 
