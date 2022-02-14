@@ -2,7 +2,7 @@
 
 Documentation for the smarthome systems API endpoints
 
-Latest Api Version: 1.0.5
+Latest Api Version: 1.0.6
 
 -----
 
@@ -12,228 +12,22 @@ Latest Api Version: 1.0.5
 |---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
 | C++                                                                                                     | [api_definitions.h](https://github.com/johannesgrothe/Smarthome_System/blob/master/api_definitions.h)   |
 | Python                                                                                                  | [api_definitions.py](https://github.com/johannesgrothe/Smarthome_System/blob/master/api_definitions.py) |
+| JavaScript                                                                                              | [api_definitions.js](https://github.com/johannesgrothe/Smarthome_System/blob/master/api_definitions.js) |
 
 -----
 
-## Table of Contents
-
-[Write System Config](#write-system-config)
-
-[Write Event Config](#write-event-config)
-
-[Write Gadget Config](#write-gadget-config)
-
-[Write Complete Config to Client](#write-complete-config-to-client)
-
-[Delete Config](#delete-config)
-
-[Client Heartbeat](#client-heartbeat)
-
-[Read Bridge Info](#read-bridge-info)
-
-[Read Clients Info](#read-clients-info)
-
-[Read Gadgets Info](#read-gadgets-info)
-
-[Update Gadget](#update-gadget)
-
-[Sync Client](#sync-client)
-
-[Reboot Client](#reboot-client)
-
-[Client Sync Request](#client-sync-request)
-
-[Sync Event](#sync-event)
-
-[Test Echo](#test-echo)
-
-[Retrieve all stored configs](#retrieve-all-stored-configs)
-
-[Retrieve stored config](#retrieve-stored-config)
-
-[Save config](#save-config)
-
-[Delete Config](#delete-config)
-
-[Bridge update check](#bridge-update-check)
-
-[Bridge update execute](#bridge-update-execute)
-
------
-
-### Write System Config
-
-Write a system config to the client
-
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Bridge, Toolkit   |
-| Receiver          | Client            |
-| HTTP Method       | No HTTP Allowed   |
-
-`
-config/system/write
-`
-
-#### Request
-
-Config received by the Client
-
-Schema: [api_client_write_system_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_write_system_config.json)
-
-```json
-{
-  "config": {
-    "id": "<string>",
-    "irrecv_pin": "Optional<uint>",
-    "irsend_pin": "Optional<uint>",
-    "mqtt_ip": "<string>",
-    "mqtt_port": "<uint>",
-    "mqtt_pw": "Optional<string>",
-    "mqtt_user": "Optional<string>",
-    "network_mode": "<uint>",
-    "radio_recv_pin": "Optional<uint>",
-    "radio_send_pin": "Optional<uint>",
-    "wifi_pw": "<string>",
-    "wifi_ssid": "<string>"
-  }
-}
-```
-
-#### Response
-
-Response acknowledging the successful writing of the Config
-
-Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
-
-```json
-{
-  "ack": "<boolean>",
-  "status": "<string>"
-}
-```
-
------
-
-### Write Event Config
-
-Write an event config to the client
-
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Bridge, Toolkit   |
-| Receiver          | Client            |
-| HTTP Method       | No HTTP Allowed   |
-
-`
-config/event/write
-`
-
-#### Request
-
-Config received by the Client
-
-Schema: [api_client_write_event_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_write_event_config.json)
-
-```json
-{
-  "config": {
-    "events": [
-      {
-        "codes": [
-          "<uint>"
-        ],
-        "event_id": "<string>"
-      }
-    ]
-  }
-}
-```
-
-#### Response
-
-Response acknowledging the successful writing of the Config
-
-Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
-
-```json
-{
-  "ack": "<boolean>",
-  "status": "<string>"
-}
-```
-
------
-
-### Write Gadget Config
-
-Write a gadget config to the client
-
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Bridge, Toolkit   |
-| Receiver          | Client            |
-| HTTP Method       | No HTTP Allowed   |
-
-`
-config/gadget/write
-`
-
-#### Request
-
-Config received by the Client
-
-Schema: [api_client_write_gadget_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_write_gadget_config.json)
-
-```json
-{
-  "config": {
-    "gadgets": [
-      {
-        "events": {
-          "<[a-z0-9_]+>": [
-            "<uint>"
-          ]
-        },
-        "name": "<string>",
-        "ports": {
-          "<^port[0-4]$>": "<uint>"
-        },
-        "type": "<uint>"
-      }
-    ]
-  }
-}
-```
-
-#### Response
-
-Response acknowledging the successful writing of the Config
-
-Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
-
-```json
-{
-  "ack": "<boolean>",
-  "status": "<string>"
-}
-```
-
------
+## Bridge
 
 ### Write Complete Config to Client
 
 Write a complete config to a client connected to the bridge
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | No                       |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge                   |
-| HTTP Method              | POST                     |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | POST              |
 
 `
 config/write
@@ -313,12 +107,12 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Deletes all configuration files from a client
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | No                       |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge, Client           |
-| HTTP Method              | POST                     |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | POST              |
 
 `
 config/delete
@@ -359,7 +153,7 @@ Heartbeat sent periodically by the client
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
 | Sender            | Client            |
-| Receiver          | Anybody           |
+| Receiver          | Bridge            |
 | HTTP Method       | No HTTP Allowed   |
 
 `
@@ -388,12 +182,12 @@ No response is expected
 
 Reads information about the bridge from the bridge
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | Yes                      |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge                   |
-| HTTP Method              | GET                      |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | GET               |
 
 `
 info/bridge
@@ -437,12 +231,12 @@ Schema: [api_get_info_response.json](https://github.com/johannesgrothe/Smarthome
 
 Reads information about the registered clients from the bridge
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | Yes                      |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge                   |
-| HTTP Method              | GET                      |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | GET               |
 
 `
 info/clients
@@ -488,12 +282,12 @@ Schema: [api_get_all_clients_response.json](https://github.com/johannesgrothe/Sm
 
 Reads information about the registered gadgets from the bridge
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | Yes                      |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge                   |
-| HTTP Method              | GET                      |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | GET               |
 
 `
 info/gadgets
@@ -645,12 +439,12 @@ No response is expected
 
 Reboots a client
 
-| Option                           | Value                            |
-|----------------------------------|----------------------------------|
-| Broadcast Allowed                | No                               |
-| Sender                           | Bridge, Web Application, Toolkit |
-| Receiver                         | Bridge, Client                   |
-| HTTP Method                      | POST                             |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | POST              |
 
 `
 reboot/client
@@ -680,37 +474,6 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
   "status": "<string>"
 }
 ```
-
------
-
-### Client Sync Request
-
-Asks a client for sync information
-
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Bridge            |
-| Receiver          | Client            |
-| HTTP Method       | No HTTP Allowed   |
-
-`
-sync
-`
-
-#### Request
-
-No request payload needed
-
-Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
-
-```json
-{}
-```
-
-#### Response
-
-No response is expected, the client sends a separate sync broadcast afterwards
 
 -----
 
@@ -758,7 +521,7 @@ Test endpoint. Responds with the same payload as the request
 |-------------------|-------------------|
 | Broadcast Allowed | Yes               |
 | Sender            | Anybody           |
-| Receiver          | Bridge, Client    |
+| Receiver          | Bridge            |
 | HTTP Method       | No HTTP Allowed   |
 
 `
@@ -785,12 +548,12 @@ Response payload will be the same as the sent one
 
 Retrieve all stored Configs, currently stored on the Bridge
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | No                       |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge                   |
-| HTTP Method              | GET                      |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | GET               |
 
 `
 config/storage/get_all
@@ -826,12 +589,12 @@ Schema: [api_config_get_all_response.json](https://github.com/johannesgrothe/Sma
 
 Retrieve the requested config, from the Bridge
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | No                       |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge                   |
-| HTTP Method              | GET                      |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | GET               |
 
 `
 config/storage/get
@@ -910,12 +673,12 @@ Schema: [api_config_get_response.json](https://github.com/johannesgrothe/Smartho
 
 Save a config, received via request, on the Bridge
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | No                       |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge                   |
-| HTTP Method              | POST                     |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | POST              |
 
 `
 config/storage/save
@@ -996,12 +759,12 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Deletes a config from the Bridge
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | No                       |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge                   |
-| HTTP Method              | POST                     |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | POST              |
 
 `
 config/storage/delete
@@ -1038,12 +801,12 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
 
 Checks whether the bridge has an update available. Responds with bool value for available update and branch information
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | Yes                      |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge                   |
-| HTTP Method              | GET                      |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | GET               |
 
 `
 bridge/update/check
@@ -1084,12 +847,12 @@ Schema: [api_bridge_update_check_response.json](https://github.com/johannesgroth
 
 Execute update on bridge. No Response required, system reboots
 
-| Option                   | Value                    |
-|--------------------------|--------------------------|
-| Broadcast Allowed        | Yes                      |
-| Sender                   | Web Application, Toolkit |
-| Receiver                 | Bridge                   |
-| HTTP Method              | POST                     |
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| HTTP Method       | POST              |
 
 `
 bridge/update/execute
@@ -1117,6 +880,384 @@ Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_Syste
   "status": "<string>"
 }
 ```
+
+-----
+
+## Client
+
+### Write System Config
+
+Write a system config to the client
+
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Bridge            |
+| Receiver          | Client            |
+
+`
+config/system/write
+`
+
+#### Request
+
+Config received by the Client
+
+Schema: [api_client_write_system_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_write_system_config.json)
+
+```json
+{
+  "config": {
+    "id": "<string>",
+    "irrecv_pin": "Optional<uint>",
+    "irsend_pin": "Optional<uint>",
+    "mqtt_ip": "<string>",
+    "mqtt_port": "<uint>",
+    "mqtt_pw": "Optional<string>",
+    "mqtt_user": "Optional<string>",
+    "network_mode": "<uint>",
+    "radio_recv_pin": "Optional<uint>",
+    "radio_send_pin": "Optional<uint>",
+    "wifi_pw": "<string>",
+    "wifi_ssid": "<string>"
+  }
+}
+```
+
+#### Response
+
+Response acknowledging the successful writing of the Config
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
+
+```json
+{
+  "ack": "<boolean>",
+  "status": "<string>"
+}
+```
+
+-----
+
+### Write Event Config
+
+Write an event config to the client
+
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Bridge            |
+| Receiver          | Client            |
+
+`
+config/event/write
+`
+
+#### Request
+
+Config received by the Client
+
+Schema: [api_client_write_event_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_write_event_config.json)
+
+```json
+{
+  "config": {
+    "events": [
+      {
+        "codes": [
+          "<uint>"
+        ],
+        "event_id": "<string>"
+      }
+    ]
+  }
+}
+```
+
+#### Response
+
+Response acknowledging the successful writing of the Config
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
+
+```json
+{
+  "ack": "<boolean>",
+  "status": "<string>"
+}
+```
+
+-----
+
+### Write Gadget Config
+
+Write a gadget config to the client
+
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Bridge            |
+| Receiver          | Client            |
+
+`
+config/gadget/write
+`
+
+#### Request
+
+Config received by the Client
+
+Schema: [api_client_write_gadget_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_write_gadget_config.json)
+
+```json
+{
+  "config": {
+    "gadgets": [
+      {
+        "events": {
+          "<[a-z0-9_]+>": [
+            "<uint>"
+          ]
+        },
+        "name": "<string>",
+        "ports": {
+          "<^port[0-4]$>": "<uint>"
+        },
+        "type": "<uint>"
+      }
+    ]
+  }
+}
+```
+
+#### Response
+
+Response acknowledging the successful writing of the Config
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
+
+```json
+{
+  "ack": "<boolean>",
+  "status": "<string>"
+}
+```
+
+-----
+
+### Delete Config
+
+Deletes all configuration files from a client
+
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Web Application   |
+| Receiver          | Client            |
+
+`
+config/delete
+`
+
+#### Request
+
+Client ID is only needed when sent to bridge to identify client to delete config from
+
+Schema: [api_client_delete_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_delete_config.json)
+
+```json
+{
+  "client_id": "Optional<string>"
+}
+```
+
+#### Response
+
+Response acknowledging the successful deleting of the config
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
+
+```json
+{
+  "ack": "<boolean>",
+  "status": "<string>"
+}
+```
+
+-----
+
+### Update Gadget
+
+Updates the mutable characteristics of a gadget
+
+| Option                  | Value                   |
+|-------------------------|-------------------------|
+| Broadcast Allowed       | Yes                     |
+| Sender                  | Client, Web Application |
+| Receiver                | Client                  |
+
+`
+update/gadget
+`
+
+#### Request
+
+Information to update the gadget with
+
+Schema: [api_gadget_update_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_gadget_update_request.json)
+
+```json
+{
+  "characteristics": [
+    {
+      "step_value": "<int>",
+      "type": "<uint>"
+    }
+  ],
+  "id": "<string>",
+  "name": "<string>"
+}
+```
+
+#### Response
+
+No response is expected
+
+-----
+
+### Reboot Client
+
+Reboots a client
+
+| Option                  | Value                   |
+|-------------------------|-------------------------|
+| Broadcast Allowed       | No                      |
+| Sender                  | Bridge, Web Application |
+| Receiver                | Client                  |
+
+`
+reboot/client
+`
+
+#### Request
+
+Client ID is only needed when sent to bridge to identify client to reboot from
+
+Schema: [api_client_delete_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_delete_config.json)
+
+```json
+{
+  "client_id": "Optional<string>"
+}
+```
+
+#### Response
+
+Response acknowledging the successful initialization of the reboot
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
+
+```json
+{
+  "ack": "<boolean>",
+  "status": "<string>"
+}
+```
+
+-----
+
+### Client Sync Request
+
+Asks a client for sync information
+
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Bridge            |
+| Receiver          | Client            |
+
+`
+sync
+`
+
+#### Request
+
+No request payload needed
+
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
+```json
+{}
+```
+
+#### Response
+
+No response is expected, the client sends a separate sync broadcast afterwards
+
+-----
+
+### Sync Event
+
+Syncs an event received by the bridge with other clients
+
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Bridge            |
+| Receiver          | Client            |
+
+`
+sync/event
+`
+
+#### Request
+
+Event information for the Bridge
+
+Schema: [api_event_sync_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_event_sync_request.json)
+
+```json
+{
+  "event": {
+    "name": "<string>",
+    "timestamp": "<uint>"
+  }
+}
+```
+
+#### Response
+
+No response is expected
+
+-----
+
+### Test Echo
+
+Test endpoint. Responds with the same payload as the request
+
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Anybody           |
+| Receiver          | Client            |
+
+`
+echo
+`
+
+#### Request
+
+Any payload. Response will mirror the payload sent.
+
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
+```json
+{}
+```
+
+#### Response
+
+Response payload will be the same as the sent one
 
 -----
 

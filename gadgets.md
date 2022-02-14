@@ -10,6 +10,7 @@ Documentation for the gadgets and characteristics available to the system
 |---------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
 | C++                                                                                                           | [gadget_definitions.h](https://github.com/johannesgrothe/Smarthome_System/blob/master/gadget_definitions.h)   |
 | Python                                                                                                        | [gadget_definitions.py](https://github.com/johannesgrothe/Smarthome_System/blob/master/gadget_definitions.py) |
+| JavaScript                                                                                                    | [gadget_definitions.js](https://github.com/johannesgrothe/Smarthome_System/blob/master/gadget_definitions.js) |
 
 -----
 
