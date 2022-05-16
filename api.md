@@ -2,7 +2,7 @@
 
 Documentation for the smarthome systems API endpoints
 
-Latest Api Version: 1.0.11
+Latest Api Version: 1.1.0
 
 -----
 
