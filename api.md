@@ -2,7 +2,7 @@
 
 Documentation for the smarthome systems API endpoints
 
-Latest Api Version: 1.1.1
+Latest Api Version: 1.1.2
 
 -----
 
@@ -416,6 +416,57 @@ Schema: [api_get_all_gadgets_response.json](https://github.com/johannesgrothe/Sm
       "client": "<string>",
       "id": "<string>",
       "type": "<uint>"
+    }
+  ]
+}
+```
+
+-----
+
+### Read Gadget Publisher Info
+
+Reads information about the active gadget publishers from the bridge
+
+`
+info/gadget_publishers
+`
+
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | Yes               |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| Access Type       | Read              |
+| HTTP Method       | GET               |
+
+#### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+- [User](#user)
+
+#### Request
+
+No request payload needed
+
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
+```json
+{}
+```
+
+#### Response
+
+Json containing information about all gadget publishers currently running on the bridge
+
+Schema: [api_get_all_gadget_publishers.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_get_all_gadget_publishers.json)
+
+```json
+{
+  "gadget_publishers": [
+    {
+      "type": "<string>"
     }
   ]
 }
