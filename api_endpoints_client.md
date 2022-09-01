@@ -2,7 +2,7 @@
 
 Definition of all API endpoints of the system
 
-Latest Api Version: 1.1.3
+Latest Api Version: 1.1.4
 
 ### Write System Config
 

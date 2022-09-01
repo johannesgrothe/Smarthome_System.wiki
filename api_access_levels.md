@@ -2,7 +2,7 @@
 
 Documentation for all API Access levels
 
-Latest Api Version: 1.1.3
+Latest Api Version: 1.1.4
 
 ### Admin
 

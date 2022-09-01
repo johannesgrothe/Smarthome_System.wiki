@@ -2,7 +2,7 @@
 
 Definition of all API endpoints of the system
 
-Latest Api Version: 1.1.3
+Latest Api Version: 1.1.4
 
 ### System
 
@@ -194,6 +194,58 @@ Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_Sys
 ##### Response
 
 Response acknowledging the successful update of the bridge.
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
+
+```json
+{
+  "ack": "<boolean>",
+  "message": "<string>"
+}
+```
+
+-----
+
+#### Add user to Bridge
+
+Adds an user to the Bridge
+
+`
+bridge/add_user
+`
+
+| Option            | Value             |
+|-------------------|-------------------|
+| Broadcast Allowed | No                |
+| Sender            | Web Application   |
+| Receiver          | Bridge            |
+| Access Type       | Write             |
+| HTTP Method       | POST              |
+
+##### Access Levels
+
+Access levels required to access this ressource
+
+- [Admin](#admin)
+
+##### Request
+
+Payload containing user credentials, access level, persistent?
+
+Schema: [api_bridge_add_user.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_bridge_add_user.json)
+
+```json
+{
+  "access_level": "<uint>",
+  "password": "<string>",
+  "persistent": "<boolean>",
+  "username": "<string>"
+}
+```
+
+##### Response
+
+Response acknowledging the successful addition of the user
 
 Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
 
