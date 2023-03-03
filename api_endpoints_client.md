@@ -2,7 +2,7 @@
 
 Definition of all API endpoints of the system
 
-Latest Api Version: 1.1.4
+Latest Api Version: 1.1.5
 
 ### Write System Config
 
@@ -12,11 +12,11 @@ Write a system config to the client
 config/system/write
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Bridge            |
-| Receiver          | Client            |
+| Option            | Value  |
+|-------------------|--------|
+| Broadcast Allowed | No     |
+| Sender            | Bridge |
+| Receiver          | Client |
 
 #### Request
 
@@ -66,11 +66,11 @@ Write an event config to the client
 config/event/write
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Bridge            |
-| Receiver          | Client            |
+| Option            | Value  |
+|-------------------|--------|
+| Broadcast Allowed | No     |
+| Sender            | Bridge |
+| Receiver          | Client |
 
 #### Request
 
@@ -116,11 +116,11 @@ Write a gadget config to the client
 config/gadget/write
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Bridge            |
-| Receiver          | Client            |
+| Option            | Value  |
+|-------------------|--------|
+| Broadcast Allowed | No     |
+| Sender            | Bridge |
+| Receiver          | Client |
 
 #### Request
 
@@ -172,11 +172,11 @@ Deletes all configuration files from a client
 config/delete
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Web Application   |
-| Receiver          | Client            |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | No              |
+| Sender            | Web Application |
+| Receiver          | Client          |
 
 #### Request
 
@@ -213,11 +213,11 @@ Updates the mutable characteristics of a gadget
 update/gadget
 `
 
-| Option                  | Value                   |
-|-------------------------|-------------------------|
-| Broadcast Allowed       | Yes                     |
-| Sender                  | Client, Web Application |
-| Receiver                | Client                  |
+| Option            | Value                   |
+|-------------------|-------------------------|
+| Broadcast Allowed | Yes                     |
+| Sender            | Client, Web Application |
+| Receiver          | Client                  |
 
 #### Request
 
@@ -247,11 +247,11 @@ Performs a system action on the Client
 system
 `
 
-| Option                  | Value                   |
-|-------------------------|-------------------------|
-| Broadcast Allowed       | No                      |
-| Sender                  | Bridge, Web Application |
-| Receiver                | Client                  |
+| Option            | Value                   |
+|-------------------|-------------------------|
+| Broadcast Allowed | No                      |
+| Sender            | Bridge, Web Application |
+| Receiver          | Client                  |
 
 #### Request
 
@@ -288,11 +288,11 @@ Asks a client for sync information
 sync
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Bridge            |
-| Receiver          | Client            |
+| Option            | Value  |
+|-------------------|--------|
+| Broadcast Allowed | Yes    |
+| Sender            | Bridge |
+| Receiver          | Client |
 
 #### Request
 
@@ -318,11 +318,11 @@ Syncs an event received by the bridge with other clients
 sync/event
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Bridge            |
-| Receiver          | Client            |
+| Option            | Value  |
+|-------------------|--------|
+| Broadcast Allowed | Yes    |
+| Sender            | Bridge |
+| Receiver          | Client |
 
 #### Request
 
@@ -353,11 +353,11 @@ Test endpoint. Responds with the same payload as the request
 echo
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Anybody           |
-| Receiver          | Client            |
+| Option            | Value   |
+|-------------------|---------|
+| Broadcast Allowed | Yes     |
+| Sender            | Anybody |
+| Receiver          | Client  |
 
 #### Request
 

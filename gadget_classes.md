@@ -6,9 +6,9 @@ General categories of gadgets. Two gadgets of the same class have the same attri
 
 Normal On/Off Lamp
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 0               |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 0               |
 
 ### Gadget Properties
 
@@ -24,9 +24,9 @@ No information available
 
 Brightness-Adjustable Lamp
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 1               |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 1               |
 
 ### Gadget Properties
 
@@ -42,9 +42,9 @@ No information available
 
 Fully RGB-Controllable Lightsource
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 2               |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 2               |
 
 ### Gadget Properties
 
@@ -76,9 +76,9 @@ All properties that can be updated
 
 Any kind of Fan
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 3               |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 3               |
 
 ### Gadget Properties
 
@@ -107,9 +107,9 @@ All properties that can be updated
 
 A Television. You know, the shiny noisy thing
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 4               |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 4               |
 
 ### Gadget Properties
 
@@ -142,9 +142,9 @@ All properties that can be updated
 
 Any kind of media player/game console
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 5               |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 5               |
 
 ### Gadget Properties
 
@@ -160,9 +160,9 @@ No information available
 
 Humidity Sensor
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 6               |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 6               |
 
 ### Gadget Properties
 
@@ -178,9 +178,9 @@ No information available
 
 Temperature Sensor
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 7               |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 7               |
 
 ### Gadget Properties
 
@@ -196,9 +196,9 @@ No information available
 
 Humidity + Temperature Sensor
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 8               |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 8               |
 
 ### Gadget Properties
 
@@ -214,9 +214,9 @@ No information available
 
 Movement Sensor
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 9               |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 9               |
 
 ### Gadget Properties
 
@@ -232,9 +232,9 @@ No information available
 
 A basic door bell
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 10              |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 10              |
 
 ### Gadget Properties
 
@@ -250,9 +250,9 @@ No information available
 
 A trigger-switch without a state
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 11              |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 11              |
 
 ### Gadget Properties
 
@@ -268,9 +268,9 @@ No information available
 
 A basic switch that can be on or off
 
-| Parameter Name  | Parameter Value |
-|-----------------|-----------------|
-| Int Identifier  | 12              |
+| Parameter Name | Parameter Value |
+|----------------|-----------------|
+| Int Identifier | 12              |
 
 ### Gadget Properties
 

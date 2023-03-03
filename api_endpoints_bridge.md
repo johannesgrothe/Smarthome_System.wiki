@@ -2,7 +2,7 @@
 
 Definition of all API endpoints of the system
 
-Latest Api Version: 1.1.4
+Latest Api Version: 1.1.5
 
 ### System
 
@@ -16,13 +16,13 @@ Reads information about the bridge from the bridge
 info/bridge
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Read              |
-| HTTP Method       | GET               |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | Yes             |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Read            |
+| HTTP Method       | GET             |
 
 ##### Access Levels
 
@@ -74,13 +74,13 @@ Test endpoint. Responds with the same payload as the request
 echo
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Anybody           |
-| Receiver          | Bridge            |
-| Access Type       | Write             |
-| HTTP Method       | POST              |
+| Option            | Value   |
+|-------------------|---------|
+| Broadcast Allowed | Yes     |
+| Sender            | Anybody |
+| Receiver          | Bridge  |
+| Access Type       | Write   |
+| HTTP Method       | POST    |
 
 ##### Access Levels
 
@@ -118,13 +118,13 @@ Checks whether the bridge has an update available. Responds with bool value for 
 bridge/update/check
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Read              |
-| HTTP Method       | GET               |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | Yes             |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Read            |
+| HTTP Method       | GET             |
 
 ##### Access Levels
 
@@ -167,13 +167,13 @@ Execute update on bridge. No Response required, system reboots
 bridge/update/execute
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Write             |
-| HTTP Method       | POST              |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | Yes             |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Write           |
+| HTTP Method       | POST            |
 
 ##### Access Levels
 
@@ -214,13 +214,13 @@ Adds an user to the Bridge
 bridge/add_user
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Write             |
-| HTTP Method       | POST              |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | No              |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Write           |
+| HTTP Method       | POST            |
 
 ##### Access Levels
 
@@ -270,13 +270,13 @@ Reads information about the registered gadgets from the bridge
 info/gadgets
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Read              |
-| HTTP Method       | GET               |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | Yes             |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Read            |
+| HTTP Method       | GET             |
 
 ##### Access Levels
 
@@ -332,13 +332,13 @@ Updates the mutable characteristics of a gadget
 update/gadget
 `
 
-| Option                  | Value                   |
-|-------------------------|-------------------------|
-| Broadcast Allowed       | Yes                     |
-| Sender                  | Client, Web Application |
-| Receiver                | Bridge                  |
-| Access Type             | Write                   |
-| HTTP Method             | POST                    |
+| Option            | Value                   |
+|-------------------|-------------------------|
+| Broadcast Allowed | Yes                     |
+| Sender            | Client, Web Application |
+| Receiver          | Bridge                  |
+| Access Type       | Write                   |
+| HTTP Method       | POST                    |
 
 ##### Access Levels
 
@@ -380,13 +380,13 @@ Write a complete config to a client connected to the bridge
 config/write
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Write             |
-| HTTP Method       | POST              |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | No              |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Write           |
+| HTTP Method       | POST            |
 
 ##### Access Levels
 
@@ -427,13 +427,13 @@ Deletes all configuration files from a client
 config/delete
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Write             |
-| HTTP Method       | POST              |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | No              |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Write           |
+| HTTP Method       | POST            |
 
 ##### Access Levels
 
@@ -476,13 +476,13 @@ Heartbeat sent periodically by the client
 heartbeat
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Client            |
-| Receiver          | Bridge            |
-| Access Type       | Write             |
-| HTTP Method       | POST              |
+| Option            | Value  |
+|-------------------|--------|
+| Broadcast Allowed | Yes    |
+| Sender            | Client |
+| Receiver          | Bridge |
+| Access Type       | Write  |
+| HTTP Method       | POST   |
 
 ##### Access Levels
 
@@ -517,13 +517,13 @@ Reads information about the registered clients from the bridge
 info/clients
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Read              |
-| HTTP Method       | GET               |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | Yes             |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Read            |
+| HTTP Method       | GET             |
 
 ##### Access Levels
 
@@ -583,13 +583,13 @@ Syncs a client with the bridge
 sync/client
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Client            |
-| Receiver          | Bridge            |
-| Access Type       | Write             |
-| HTTP Method       | POST              |
+| Option            | Value  |
+|-------------------|--------|
+| Broadcast Allowed | Yes    |
+| Sender            | Client |
+| Receiver          | Bridge |
+| Access Type       | Write  |
+| HTTP Method       | POST   |
 
 ##### Access Levels
 
@@ -644,13 +644,13 @@ Reboots a client
 reboot/client
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Write             |
-| HTTP Method       | POST              |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | No              |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Write           |
+| HTTP Method       | POST            |
 
 ##### Access Levels
 
@@ -698,13 +698,13 @@ Reads information about the active gadget publishers from the bridge
 info/gadget_publishers
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | Yes               |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Read              |
-| HTTP Method       | GET               |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | Yes             |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Read            |
+| HTTP Method       | GET             |
 
 ##### Access Levels
 
@@ -753,13 +753,13 @@ Retrieve all stored Configs, currently stored on the Bridge
 config/storage/get_all
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Read              |
-| HTTP Method       | GET               |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | No              |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Read            |
+| HTTP Method       | GET             |
 
 ##### Access Levels
 
@@ -802,13 +802,13 @@ Retrieve the requested config, from the Bridge
 config/storage/get
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Read              |
-| HTTP Method       | GET               |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | No              |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Read            |
+| HTTP Method       | GET             |
 
 ##### Access Levels
 
@@ -894,13 +894,13 @@ Save a config, received via request, on the Bridge
 config/storage/save
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Write             |
-| HTTP Method       | POST              |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | No              |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Write           |
+| HTTP Method       | POST            |
 
 ##### Access Levels
 
@@ -987,13 +987,13 @@ Deletes a config from the Bridge
 config/storage/delete
 `
 
-| Option            | Value             |
-|-------------------|-------------------|
-| Broadcast Allowed | No                |
-| Sender            | Web Application   |
-| Receiver          | Bridge            |
-| Access Type       | Write             |
-| HTTP Method       | POST              |
+| Option            | Value           |
+|-------------------|-----------------|
+| Broadcast Allowed | No              |
+| Sender            | Web Application |
+| Receiver          | Bridge          |
+| Access Type       | Write           |
+| HTTP Method       | POST            |
 
 ##### Access Levels
 

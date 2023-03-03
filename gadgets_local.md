@@ -2,9 +2,9 @@
 
 Gadgets running on the bridge itself (local gadget)
 
-| Int Identifier    | String Identifier |
-|-------------------|-------------------|
-| 0                 | denon_av_receiver |
+| Int Identifier | String Identifier |
+|----------------|-------------------|
+| 0              | denon_av_receiver |
 
 ## Denon AV Receiver
 
